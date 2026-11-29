@@ -120,7 +120,8 @@ class WelcomePage extends StatelessWidget {
                             onTap: () => context.go('/'),
                             borderRadius: BorderRadius.circular(AppTheme.radius),
                             child: Container(
-                              height: 38,
+                              constraints: const BoxConstraints(minHeight: 48),
+                              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
                               alignment: Alignment.center,
                               decoration: BoxDecoration(
                                 borderRadius: BorderRadius.circular(AppTheme.radius),
@@ -130,12 +131,15 @@ class WelcomePage extends StatelessWidget {
                                 children: [
                                   Icon(Icons.person_outline_rounded, size: 16, color: Colors.white),
                                   SizedBox(width: 8),
-                                  Text(
-                                    'Continue as Guest',
-                                    style: TextStyle(
-                                      fontSize: 13,
-                                      fontWeight: FontWeight.w600,
-                                      color: Colors.white,
+                                  Flexible(
+                                    child: Text(
+                                      'Continue as Guest',
+                                      overflow: TextOverflow.ellipsis,
+                                      style: TextStyle(
+                                        fontSize: 13,
+                                        fontWeight: FontWeight.w600,
+                                        color: Colors.white,
+                                      ),
                                     ),
                                   ),
                                 ],
@@ -191,8 +195,8 @@ class _ProviderSignInButton extends StatelessWidget {
         onTap: onTap,
         borderRadius: BorderRadius.circular(AppTheme.radius),
         child: Container(
-          height: 38,
-          padding: const EdgeInsets.symmetric(horizontal: 12),
+          constraints: const BoxConstraints(minHeight: 48),
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(AppTheme.radius),
             border: Border.all(color: borderColor, width: 1),
@@ -202,12 +206,15 @@ class _ProviderSignInButton extends StatelessWidget {
             children: [
               Icon(icon, size: 18, color: color),
               const SizedBox(width: 8),
-              Text(
-                label,
-                style: TextStyle(
-                  fontSize: 13,
-                  fontWeight: FontWeight.w500,
-                  color: fgDefault,
+              Flexible(
+                child: Text(
+                  label,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w500,
+                    color: fgDefault,
+                  ),
                 ),
               ),
             ],
