@@ -8,7 +8,9 @@ class NoteEditorPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: NoteContentPanel(noteId: noteId),
+      body: SafeArea(
+        child: NoteContentPanel(noteId: noteId),
+      ),
     );
   }
 }
