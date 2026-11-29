@@ -166,6 +166,15 @@ class _NotesHomePageState extends ConsumerState<NotesHomePage>
 
     return Scaffold(
       backgroundColor: isDark ? AppColors.darkCanvasDefault : AppColors.lightCanvasSubtle,
+      drawer: isMobile
+          ? Drawer(
+              width: 240,
+              child: NavSidebar(
+                isExpanded: true,
+                onToggle: () => Navigator.of(context).pop(),
+              ),
+            )
+          : null,
       body: Column(
         children: [
           _buildAppTopBar(context, isDark, borderColor, headerBg, isMobile, selectedId, searchQuery),
@@ -205,11 +214,12 @@ class _NotesHomePageState extends ConsumerState<NotesHomePage>
     final accent = isDark ? AppColors.accent : AppColors.accentLight;
 
     return Container(
-      height: 48 + MediaQuery.of(context).padding.top,
+      constraints: BoxConstraints(minHeight: 52 + MediaQuery.of(context).padding.top),
       padding: EdgeInsets.only(
-        top: MediaQuery.of(context).padding.top,
-        left: 14,
-        right: 14,
+        top: MediaQuery.of(context).padding.top + 4,
+        bottom: 4,
+        left: 10,
+        right: 12,
       ),
       decoration: BoxDecoration(
         color: headerBg,
@@ -217,14 +227,21 @@ class _NotesHomePageState extends ConsumerState<NotesHomePage>
       ),
       child: Row(
         children: [
+          if (isMobile && selectedId == null)
+            Builder(
+              builder: (scaffoldCtx) => IconButton(
+                icon: Icon(Icons.menu_rounded, size: 22, color: fgDefault),
+                constraints: const BoxConstraints(minWidth: 44, minHeight: 44),
+                onPressed: () => Scaffold.of(scaffoldCtx).openDrawer(),
+              ),
+            ),
           if (isMobile && selectedId != null) ...[
             IconButton(
               icon: Icon(Icons.arrow_back_rounded, size: 20, color: fgDefault),
-              padding: EdgeInsets.zero,
-              constraints: const BoxConstraints(),
+              constraints: const BoxConstraints(minWidth: 44, minHeight: 44),
               onPressed: () => ref.read(selectedNoteIdProvider.notifier).state = null,
             ),
-            const SizedBox(width: 12),
+            const SizedBox(width: 4),
           ],
           Expanded(
             child: Container(
@@ -728,25 +745,30 @@ class _MobileNoteCard extends StatelessWidget {
                   Text(
                     DateFormat.yMMMd().format(note.updatedAt),
                     style: TextStyle(
-                      fontSize: 11,
+                      fontSize: 11.5,
                       color: isDark ? AppColors.darkFgSubtle : AppColors.lightFgSubtle,
                     ),
                   ),
                   if (note.tags.isNotEmpty) ...[
-                    const Spacer(),
-                    ...note.tags.take(3).map(
-                          (tag) => Padding(
-                            padding: const EdgeInsets.only(left: 6),
-                            child: Text(
-                              '#$tag',
-                              style: TextStyle(
-                                fontSize: 10.5,
-                                color: isDark ? AppColors.darkFgMuted : AppColors.lightFgMuted,
-                                fontWeight: FontWeight.w500,
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Wrap(
+                        alignment: WrapAlignment.end,
+                        spacing: 6,
+                        runSpacing: 2,
+                        children: note.tags.take(3).map(
+                              (tag) => Text(
+                                '#$tag',
+                                overflow: TextOverflow.ellipsis,
+                                style: TextStyle(
+                                  fontSize: 11.5,
+                                  color: isDark ? AppColors.darkFgMuted : AppColors.lightFgMuted,
+                                  fontWeight: FontWeight.w500,
+                                ),
                               ),
-                            ),
-                          ),
-                        ),
+                            ).toList(),
+                      ),
+                    ),
                   ],
                 ],
               ),

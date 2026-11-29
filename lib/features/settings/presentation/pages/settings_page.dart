@@ -57,24 +57,27 @@ class SettingsPage extends ConsumerWidget {
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              'Interface Theme',
-                              style: TextStyle(
-                                fontSize: 13.5,
-                                fontWeight: FontWeight.w600,
-                                color: fgDefault,
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                'Interface Theme',
+                                style: TextStyle(
+                                  fontSize: 13.5,
+                                  fontWeight: FontWeight.w600,
+                                  color: fgDefault,
+                                ),
                               ),
-                            ),
-                            const SizedBox(height: 2),
-                            Text(
-                              isDark ? 'Dark mode enabled' : 'Light mode enabled',
-                              style: TextStyle(fontSize: 12, color: fgMuted),
-                            ),
-                          ],
+                              const SizedBox(height: 2),
+                              Text(
+                                isDark ? 'Dark mode enabled' : 'Light mode enabled',
+                                style: TextStyle(fontSize: 12, color: fgMuted),
+                              ),
+                            ],
+                          ),
                         ),
+                        const SizedBox(width: 12),
                         _ThemeToggle(
                           isDark: isDark,
                           onToggle: () => ref.read(themeModeProvider.notifier).toggle(),
