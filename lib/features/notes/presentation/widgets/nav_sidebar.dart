@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:notease/core/theme/app_theme.dart';
@@ -13,8 +14,10 @@ class NavSidebar extends ConsumerWidget {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final borderColor = isDark ? AppColors.darkBorderDefault : AppColors.lightBorderDefault;
     final surfaceColor = isDark ? AppColors.darkCanvasSubtle : AppColors.lightCanvasSubtle;
-    final fgDefault = isDark ? AppColors.darkFgDefault : AppColors.lightFgDefault;
     final fgMuted = isDark ? AppColors.darkFgMuted : AppColors.lightFgMuted;
+    final logoWidth = (MediaQuery.sizeOf(context).width * 0.45)
+        .clamp(48.0, 150.0)
+        .toDouble();
 
     return Container(
       height: double.infinity,
@@ -40,31 +43,16 @@ class NavSidebar extends ConsumerWidget {
                   : MainAxisAlignment.center,
               children: [
                 if (isExpanded)
-                  Row(
-                    children: [
-                      Container(
-                        width: 24,
-                        height: 24,
-                        decoration: BoxDecoration(
-                          color: isDark ? AppColors.accent : AppColors.accentLight,
-                          borderRadius: BorderRadius.circular(AppTheme.radius),
-                        ),
-                        child: const Icon(
-                          Icons.edit_note_rounded,
-                          size: 16,
-                          color: Colors.white,
-                        ),
-                      ),
-                      const SizedBox(width: 8),
-                      Text(
-                        'NoteEase',
-                        style: TextStyle(
-                          fontSize: 14,
-                          fontWeight: FontWeight.w700,
-                          color: fgDefault,
-                        ),
-                      ),
-                    ],
+                  Flexible(
+                    child: SvgPicture.asset(
+                      isDark
+                          ? 'assets/brands/notease-dark.svg'
+                          : 'assets/brands/notease.svg',
+                      width: logoWidth,
+                      height: logoWidth * (64 / 280),
+                      fit: BoxFit.contain,
+                      semanticsLabel: 'Notease',
+                    ),
                   ),
                 _SidebarToggleButton(
                   isExpanded: isExpanded,
