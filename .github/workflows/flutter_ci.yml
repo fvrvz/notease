@@ -10,9 +10,32 @@ on:
       - main
       - develop
 
+concurrency:
+  group: flutter-ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
 jobs:
+  analyze:
+    name: Flutter Analyze
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: 'stable'
+          cache: true
+
+      - name: Install Dependencies
+        run: flutter pub get
+
+      - name: Run Flutter Analyze
+        run: flutter analyze --no-fatal-infos
+
   test:
-    name: Flutter Analyze & Test
+    name: Flutter Tests
     runs-on: ubuntu-latest
     steps:
       - name: Checkout Code
@@ -29,9 +52,6 @@ jobs:
       - name: Install Dependencies
         run: flutter pub get
 
-      - name: Run Flutter Analyze
-        run: flutter analyze --no-fatal-infos
-
       - name: Run Flutter Tests (Smart Selective Runner)
         run: |
           chmod +x tool/run_changed_tests.sh
@@ -39,4 +59,20 @@ jobs:
             ./tool/run_changed_tests.sh "origin/${{ github.base_ref }}"
           else
             ./tool/run_changed_tests.sh
+          fi
+
+  quality-gate:
+    name: Flutter Analyze & Test
+    if: always()
+    needs: [analyze, test]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require analysis and tests to pass
+        env:
+          ANALYZE_RESULT: ${{ needs.analyze.result }}
+          TEST_RESULT: ${{ needs.test.result }}
+        run: |
+          if [ "$ANALYZE_RESULT" != "success" ] || [ "$TEST_RESULT" != "success" ]; then
+            echo "Flutter analysis: $ANALYZE_RESULT; tests: $TEST_RESULT"
+            exit 1
           fi

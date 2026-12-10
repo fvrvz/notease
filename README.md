@@ -89,6 +89,14 @@ See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ---
 
+## Brand Assets
+
+The transparent Notease wordmarks are maintained in [`assets/brands/`](assets/brands/). Use `notease.svg` on light surfaces and `notease-dark.svg` on dark surfaces.
+
+## CI/CD
+
+Pull requests and pushes to `develop` and `main` run Flutter analysis and the selective test runner in parallel. The Flutter action caches the SDK and package dependencies, and obsolete runs are cancelled when a newer commit arrives. Publishing a GitHub Release starts the parallel platform builds documented in [`.github/workflows/release_builds.yml`](.github/workflows/release_builds.yml).
+
 ## License
 
 MIT © [fvrvz](https://github.com/fvrvz)
