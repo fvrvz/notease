@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:notease/core/theme/app_theme.dart';
 
@@ -14,6 +15,9 @@ class WelcomePage extends StatelessWidget {
     final fgDefault = isDark ? AppColors.darkFgDefault : AppColors.lightFgDefault;
     final fgMuted = isDark ? AppColors.darkFgMuted : AppColors.lightFgMuted;
     final accent = isDark ? AppColors.accent : AppColors.accentLight;
+    final logoWidth = (MediaQuery.sizeOf(context).width - 72)
+        .clamp(48.0, 220.0)
+        .toDouble();
 
     return Scaffold(
       backgroundColor: canvasColor,
@@ -26,22 +30,18 @@ class WelcomePage extends StatelessWidget {
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Container(
-                    width: 44,
-                    height: 44,
-                    decoration: BoxDecoration(
-                      color: accent,
-                      borderRadius: BorderRadius.circular(AppTheme.radius),
-                    ),
-                    child: const Icon(
-                      Icons.edit_note_rounded,
-                      size: 26,
-                      color: Colors.white,
-                    ),
+                  SvgPicture.asset(
+                    isDark
+                        ? 'assets/brands/notease-dark.svg'
+                        : 'assets/brands/notease.svg',
+                    width: logoWidth,
+                    height: logoWidth * (64 / 280),
+                    fit: BoxFit.contain,
+                    semanticsLabel: 'Notease',
                   ),
                   const SizedBox(height: 16),
                   Text(
-                    'Welcome to NoteEase',
+                    'Welcome',
                     style: TextStyle(
                       fontSize: 20,
                       fontWeight: FontWeight.w700,
