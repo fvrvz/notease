@@ -156,6 +156,15 @@ class WelcomePage extends StatelessWidget {
                     'No account needed. Local storage by default.',
                     style: TextStyle(fontSize: 11.5, color: fgMuted),
                   ),
+                  const SizedBox(height: 12),
+                  Text(
+                    'Powered by FaySo · fayso.org',
+                    style: TextStyle(
+                      fontSize: 11,
+                      color: fgMuted.withValues(alpha: 0.75),
+                      letterSpacing: 0.2,
+                    ),
+                  ),
                 ],
               ),
             ),
