@@ -101,3 +101,7 @@ Pull requests and pushes to `develop` and `main` run Flutter analysis and the se
 
 MIT © [fvrvz](https://github.com/fvrvz)
 
+---
+
+Powered by [FaySo](https://fayso.org)
+
