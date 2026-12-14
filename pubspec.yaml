@@ -46,5 +46,6 @@ flutter:
   uses-material-design: true
   assets:
     - assets/
+    - assets/brands/
     - assets/fonts/
     - assets/icons/
